@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privatlivspolitik · BeeWorld</title>
+<meta name="description" content="Privatlivspolitik for BeeWorld — appen om bier. BeeWorld indsamler ingen persondata.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf8ef;
+    --bg-card: #ffffff;
+    --ink: #1a1612;
+    --ink-soft: #4a4035;
+    --ink-mute: #756b5e;
+    --honey: #c8861d;
+    --honey-soft: #f4e7c5;
+    --border: #e8dec9;
+    --accent: #2d5a3d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 32px 96px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--honey-soft);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .subtitle {
+    color: var(--ink-mute);
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 32px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+  }
+
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 999px;
+    color: var(--ink-mute);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .lang-toggle button.active {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .lang-toggle button:hover:not(.active) {
+    color: var(--ink);
+  }
+
+  .intro {
+    background: var(--honey-soft);
+    border-left: 3px solid var(--honey);
+    padding: 24px 28px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 48px;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  .intro strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-top: 48px;
+    margin-bottom: 16px;
+  }
+
+  h2::before {
+    content: "·";
+    color: var(--honey);
+    margin-right: 8px;
+    font-weight: 700;
+  }
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--ink);
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+
+  p { margin-bottom: 16px; color: var(--ink-soft); }
+
+  ul {
+    list-style: none;
+    margin-bottom: 16px;
+  }
+
+  ul li {
+    color: var(--ink-soft);
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--honey);
+  }
+
+  strong { color: var(--ink); font-weight: 500; }
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover { color: var(--honey); }
+
+  .contact-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  .contact-box .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+
+  .contact-box .email {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 13px;
+  }
+
+  .hidden { display: none; }
+
+  @media (max-width: 600px) {
+    .container { padding: 32px 20px 64px; }
+    body { font-size: 16px; }
+    .intro { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="brand">
+      <div class="brand-mark">🐝</div>
+      <span>BeeWorld</span>
+    </div>
+
+    <div class="lang-toggle" role="tablist">
+      <button id="btn-da" class="active" onclick="setLang('da')">Dansk</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+
+    <h1 id="title-da">Privatlivspolitik</h1>
+    <h1 id="title-en" class="hidden">Privacy Policy</h1>
+
+    <p class="subtitle" id="sub-da">Senest opdateret: 22. maj 2026</p>
+    <p class="subtitle hidden" id="sub-en">Last updated: May 22, 2026</p>
+  </header>
+
+  <!-- DANSK -->
+  <main id="content-da">
+
+    <div class="intro">
+      <strong>Kort fortalt:</strong> BeeWorld indsamler ingen persondata, sender intet til servere og bruger hverken analytics eller sporing. Alt du laver i appen — fotos, observationer, badges — bliver kun på din telefon.
+    </div>
+
+    <h2>Hvilke tilladelser bruger appen?</h2>
+
+    <h3>Kamera</h3>
+    <p>Bruges til at fotografere bier til identifikation og til at gemme observationer. Billederne ligger kun på din telefon.</p>
+
+    <h3>Placering (GPS)</h3>
+    <p>Bruges til at registrere hvor du har set en bi. Lokationen gemmes lokalt sammen med dine observationer og forlader ikke telefonen.</p>
+
+    <h3>Foto-galleri</h3>
+    <p>Bruges hvis du vil vælge et eksisterende billede fra dit galleri i stedet for at tage et nyt.</p>
+
+    <h2>Data der gemmes lokalt</h2>
+    <p>Følgende gemmes på din egen telefon (i appens private storage):</p>
+    <ul>
+      <li>Dine bi-observationer (foto, GPS, tidspunkt, bi-art)</li>
+      <li>Statistik og badges</li>
+      <li>Sprogvalg og indstillinger</li>
+    </ul>
+    <p>Dataene forlader aldrig telefonen. Afinstallerer du appen, slettes alt.</p>
+
+    <h2>AI / Bi-genkendelse</h2>
+    <p>BeeWorld indeholder en AI der hjælper med at genkende bier. Den kører <strong>direkte på din telefon</strong> (TensorFlow on-device). Dine billeder bliver behandlet lokalt og sendes ikke til nogen server.</p>
+
+    <h2>Tredjepartstjenester</h2>
+    <p>BeeWorld bruger ikke:</p>
+    <ul>
+      <li>Analytics eller målinger</li>
+      <li>Crash-reporting</li>
+      <li>Reklamenetværk</li>
+      <li>Cookies eller sporing</li>
+      <li>Sociale medie-integrationer</li>
+    </ul>
+
+    <h2>Børn</h2>
+    <p>BeeWorld er sikker for alle aldre. Da der ikke indsamles persondata, overholder appen børnebeskyttelse efter GDPR-K og COPPA.</p>
+
+    <h2>Dine rettigheder (GDPR)</h2>
+    <p>Da BeeWorld ikke indsamler eller opbevarer persondata uden for din egen telefon, er der ikke noget at anmode indsigt i eller få slettet. Vil du fjerne dine data: afinstaller appen.</p>
+
+    <h2>Ændringer</h2>
+    <p>Ved opdateringer ændres datoen øverst på siden. Væsentlige ændringer vil blive meddelt i selve appen.</p>
+
+    <h2>Kontakt</h2>
+    <p>Spørgsmål om privatliv eller appen i øvrigt? Skriv til os:</p>
+
+    <div class="contact-box">
+      <div class="label">Email</div>
+      <div class="email"><a href="mailto:beeworld.app@gmail.com">beeworld.app@gmail.com</a></div>
+    </div>
+
+  </main>
+
+  <!-- ENGLISH -->
+  <main id="content-en" class="hidden">
+
+    <div class="intro">
+      <strong>In short:</strong> BeeWorld collects no personal data, sends nothing to servers, and uses no analytics or tracking. Everything you do in the app — photos, observations, badges — stays only on your phone.
+    </div>
+
+    <h2>What permissions does the app use?</h2>
+
+    <h3>Camera</h3>
+    <p>Used to photograph bees for identification and to save observations. Pictures stay only on your phone.</p>
+
+    <h3>Location (GPS)</h3>
+    <p>Used to record where you spotted a bee. Location data is stored locally with your observations and never leaves your phone.</p>
+
+    <h3>Photo gallery</h3>
+    <p>Used if you want to pick an existing picture from your gallery instead of taking a new one.</p>
+
+    <h2>Data stored locally</h2>
+    <p>The following is stored on your own phone (in the app's private storage):</p>
+    <ul>
+      <li>Your bee observations (photo, GPS, timestamp, species)</li>
+      <li>Statistics and badges</li>
+      <li>Language and settings</li>
+    </ul>
+    <p>The data never leaves your phone. If you uninstall the app, everything is deleted.</p>
+
+    <h2>AI / Bee Identification</h2>
+    <p>BeeWorld contains an AI that helps identify bees. It runs <strong>directly on your phone</strong> (TensorFlow on-device). Your pictures are processed locally and are not sent to any server.</p>
+
+    <h2>Third-party services</h2>
+    <p>BeeWorld does not use:</p>
+    <ul>
+      <li>Analytics or measurement tools</li>
+      <li>Crash reporting</li>
+      <li>Advertising networks</li>
+      <li>Cookies or tracking</li>
+      <li>Social media integrations</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>BeeWorld is safe for all ages. Since no personal data is collected, the app complies with child protection rules under GDPR-K and COPPA.</p>
+
+    <h2>Your rights (GDPR)</h2>
+    <p>Since BeeWorld does not collect or store personal data outside of your own phone, there is nothing to request access to or have deleted. To remove your data: uninstall the app.</p>
+
+    <h2>Changes</h2>
+    <p>For updates, the date at the top of this page will change. Significant changes will be announced inside the app.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy or the app in general? Write to us:</p>
+
+    <div class="contact-box">
+      <div class="label">Email</div>
+      <div class="email"><a href="mailto:beeworld.app@gmail.com">beeworld.app@gmail.com</a></div>
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 BeeWorld · <span id="foot-da">Tak fordi du passer på bierne.</span><span id="foot-en" class="hidden">Thanks for caring about bees.</span>
+  </footer>
+
+</div>
+
+<script>
+  function setLang(lang) {
+    const isDa = lang === 'da';
+    document.documentElement.lang = lang;
+
+    document.getElementById('btn-da').classList.toggle('active', isDa);
+    document.getElementById('btn-en').classList.toggle('active', !isDa);
+
+    document.getElementById('title-da').classList.toggle('hidden', !isDa);
+    document.getElementById('title-en').classList.toggle('hidden', isDa);
+
+    document.getElementById('sub-da').classList.toggle('hidden', !isDa);
+    document.getElementById('sub-en').classList.toggle('hidden', isDa);
+
+    document.getElementById('content-da').classList.toggle('hidden', !isDa);
+    document.getElementById('content-en').classList.toggle('hidden', isDa);
+
+    document.getElementById('foot-da').classList.toggle('hidden', !isDa);
+    document.getElementById('foot-en').classList.toggle('hidden', isDa);
+
+    document.title = isDa
+      ? 'Privatlivspolitik · BeeWorld'
+      : 'Privacy Policy · BeeWorld';
+
+    try { localStorage.setItem('beeworld-lang', lang); } catch(e) {}
+  }
+
+  try {
+    const saved = localStorage.getItem('beeworld-lang');
+    if (saved === 'en') setLang('en');
+  } catch(e) {}
+</script>
+</body>
+</html>
